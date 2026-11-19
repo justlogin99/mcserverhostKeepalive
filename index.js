@@ -84,8 +84,8 @@ server.listen(PORT, () => {
 const accounts = [
     {
         name: 'russ',
-        host: '15.204.102.206',
-        port: 13423,
+        host: 'pl04-free.blackhost.pl',
+        port: 25600,
         username: 'russ'
     }//,
     //{
