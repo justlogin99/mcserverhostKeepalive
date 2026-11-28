@@ -87,13 +87,13 @@ const accounts = [
         host: 'pl04-free.blackhost.pl',
         port: 25600,
         username: 'russ'
-    }//,
-    //{
-        //name: 'rose',
-        //host: '57.128.141.201',
-        //port: 13628,
-        //username: 'rose'
-    //}
+    },
+    {
+        name: 'rose',
+        host: 'apps.seedloaf.gg',
+        port: 63450,
+        username: 'rose'
+    }
 ];
 
 /**
