@@ -163,7 +163,7 @@ function attemptRepair(id, botMeta, reason) {
     if (!activeBots.has(id) || botMeta.isRepairing) return;
     botMeta.isRepairing = true;
     botMeta.status = '重连中';
-    botMeta.pushLog?.(`⚠️ 断开 (${reason})，10秒后重连`, 'text-yellow-400');
+    if (botMeta.pushLog) botMeta.pushLog(`⚠️ 断开 (${reason})，10秒后重连`, 'text-yellow-400');
 
     if (botMeta.instance) {
         try {
@@ -209,7 +209,7 @@ app.post('/api/bots/:id/toggle', (req, res) => {
     if (!b) return res.status(404).json({ success: false });
     const type = req.body.type;
     b.settings[type] = !b.settings[type];
-    b.pushLog?.(`⚙️ ${type} 已${b.settings[type] ? '开启' : '关闭'}`, b.settings[type] ? 'text-blue-400' : 'text-slate-400');
+    if (b.pushLog) b.pushLog(`⚙️ ${type} 已${b.settings[type] ? '开启' : '关闭'}`, b.settings[type] ? 'text-blue-400' : 'text-slate-400');
     saveBotsConfig();
     res.json({ success: true });
 });
@@ -227,10 +227,9 @@ app.delete('/api/bots/:id', (req, res) => {
     res.json({ success: true });
 });
 
-// ==================== 原版风格前端 ====================
+// ==================== 前端 ====================
 app.get('/', (req, res) => {
-    res.send(`
-<!DOCTYPE html>
+    res.send(`<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8">
@@ -342,14 +341,13 @@ app.get('/', (req, res) => {
         updateSystemStatus();
     </script>
 </body>
-</html>
-    `);
+</html>`);
 });
 
 // ==================== 启动 ====================
 const PORT = process.env.PORT || 4681;
 app.listen(PORT, '0.0.0.0', () => {
-    console.log(\`✅ 服务已启动，端口 \${PORT}\`);
+    console.log(`✅ 服务已启动，端口 ${PORT}`);
     if (fsSync.existsSync(CONFIG_FILE)) {
         try {
             const saved = JSON.parse(fsSync.readFileSync(CONFIG_FILE, 'utf8'));
